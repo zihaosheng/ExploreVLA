@@ -70,7 +70,7 @@ class AbstractAgent(torch.nn.Module, ABC):
 
         for builder in self.get_feature_builders():
             features.update(builder.compute_features(agent_input))
-        #ego 8token，->MLP->LLM
+        #ego 8 token, ->MLP->LLM
         # add batch dimension
         features = {k: v.unsqueeze(0) for k, v in features.items()}
 
