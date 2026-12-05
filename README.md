@@ -1,5 +1,7 @@
 # ExploreVLA: Dense World Modeling and Exploration for End-to-End Autonomous Driving
 
+[Project Page](https://zihaosheng.github.io/ExploreVLA/) | [Paper](https://arxiv.org/abs/2604.02714) | [HuggingFace](https://huggingface.co/zihaosheng/ExploreVLA)
+
 🎉 **Accepted at ECCV 2026 — Code Released!**
 
 ExploreVLA has been accepted at ECCV 2026, and the implementation is now open-sourced here.
