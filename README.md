@@ -1,14 +1,8 @@
 # ExploreVLA: Dense World Modeling and Exploration for End-to-End Autonomous Driving
 
-🎉 **Accepted at ECCV 2026 — Code Release Coming Soon!**
-ExploreVLA has been accepted at ECCV 2026. We are currently organizing and cleaning up the codebase, and the full implementation will be open-sourced here very soon. 
-Please star ⭐ and stay tuned!
-
-## 🚧 Release TODO
-
-- [x] Data preprocessing and configs
-- [x] Model architecture and inference
-- [x] Pretrained checkpoints
+🎉 **Accepted at ECCV 2026 — Code Released!**
+ExploreVLA has been accepted at ECCV 2026, and the implementation is now open-sourced here.
+Please star ⭐ if you find it useful!
 
 ## ✨ Key Idea
 
@@ -32,12 +26,12 @@ Additional checkpoints may be added as the release progresses.
 
 ## 🚀 Quick Start
 
-`vla_e2e.py` serves a fine-tuned checkpoint for closed-loop inference in [HUGSIM](https://github.com/hyzhou404/HUGSIM), communicating with it over a pair of named pipes (observation in, trajectory out).
+`vla_e2e.py` serves a fine-tuned checkpoint for closed-loop inference in [HUGSIM](https://github.com/hyzhou404/HUGSIM):
 
 1. Set up a `showo` conda environment following [Show-o](https://github.com/showlab/show-o), the base model this repo builds on.
 2. Install and set up HUGSIM following [its own instructions](https://github.com/hyzhou404/HUGSIM).
-3. Download the pretrained checkpoint from [huggingface.co/zihaosheng/ExploreVLA](https://huggingface.co/zihaosheng/ExploreVLA) and set your checkpoint/model paths in [`configs/e2e_navsim.yaml`](configs/e2e_navsim.yaml).
-4. Launch the planner, pointing `server_output` at the scene output directory HUGSIM expects (e.g. `<HUGSIM>/sample_data/out/<scene_id>`) — this is where `obs_pipe`/`plan_pipe` get created for the two processes to talk to each other:
+3. Download our checkpoint from [huggingface.co/zihaosheng/ExploreVLA](https://huggingface.co/zihaosheng/ExploreVLA) and set your checkpoint/model paths in [`configs/e2e_navsim.yaml`](configs/e2e_navsim.yaml).
+4. Launch the planner, pointing `server_output` at the scene output directory HUGSIM expects  — this is where `obs_pipe`/`plan_pipe` get created for the two processes to talk to each other:
 ```bash
 bash vla_e2e.sh _ /path/to/server_output
 ```
@@ -58,9 +52,11 @@ bash vla_e2e.sh _ /path/to/server_output
 
 ```bibtex
 @inproceedings{sheng2026explorevla,
-  title={ExploreVLA: Dense World Modeling and Exploration for End-to-End Autonomous Driving},
+  title={Explorevla: Dense world modeling and exploration for end-to-end autonomous driving},
   author={Sheng, Zihao and Ye, Xin and Luo, Jingru and Chen, Sikai and Ren, Liu},
-  booktitle={European Conference on Computer Vision (ECCV)},
-  year={2026}
+  booktitle={European Conference on Computer Vision},
+  pages={266--284},
+  year={2026},
+  organization={Springer}
 }
 ```
