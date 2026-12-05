@@ -1,6 +1,7 @@
 # ExploreVLA: Dense World Modeling and Exploration for End-to-End Autonomous Driving
 
 🎉 **Accepted at ECCV 2026 — Code Released!**
+
 ExploreVLA has been accepted at ECCV 2026, and the implementation is now open-sourced here.
 Please star ⭐ if you find it useful!
 
