@@ -27,7 +27,7 @@ def preprocess_multimodal(sources):
                 sentence['value'] = DEFAULT_IMAGE_TOKEN + '\n' + sentence['value']
                 sentence['value'] = sentence['value'].strip()
 
-                # Customized operation, get rid of <image> special token. Edited by Zechen
+                # Customized operation, get rid of <image> special token.
                 sentence["value"] = sentence["value"].replace(DEFAULT_IMAGE_TOKEN, "")
                 sentence['value'] = sentence['value'].strip()
 
@@ -75,7 +75,6 @@ def preprocess_v0(
     # Mask targets
     sep = conv.sep + conv.roles[1] + ": "                   # ' ASSISTANT: '
     for conversation, target in zip(conversations, targets):        # loop for instances in a batch
-        # total_len = int(target.ne(tokenizer.pad_token_id).sum()) + conversation.count(conv.sep2)  # in phi-2, pad_token_id == eos_token_id
         total_len = int(target.ne(tokenizer.pad_token_id).sum())
 
         rounds = conversation.split(conv.sep2)              # handle multi-round conversation regarding one image

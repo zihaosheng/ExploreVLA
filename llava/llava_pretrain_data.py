@@ -22,7 +22,7 @@ def preprocess_multimodal(sources):
                 sentence['value'] = DEFAULT_IMAGE_TOKEN + '\n' + sentence['value']
                 sentence['value'] = sentence['value'].strip()
 
-                # Customized operation, get rid of <image> special token. Edited by Zechen
+                # Customized operation, get rid of <image> special token.
                 sentence["value"] = sentence["value"].replace(DEFAULT_IMAGE_TOKEN, "")
                 sentence['value'] = sentence['value'].strip()
 
@@ -41,12 +41,10 @@ def preprocess_plain(sources, tokenizer):
         conversations.append(conversation)
 
     # tokenize conversations
-    # input_ids = [tokenizer_image_token(prompt, tokenizer, return_tensors='pt') for prompt in conversations]
     input_ids = [tokenizer(prompt)["input_ids"] + [tokenizer.eos_token_id] for prompt in conversations]
     targets = copy.deepcopy(input_ids)
 
     for target, source in zip(targets, sources):
-        # tokenized_len = len(tokenizer_image_token(source[0]['value'], tokenizer))
         tokenized_len = len(tokenizer(source[0]['value'])["input_ids"])
         if tokenized_len > 0:
             target[:tokenized_len] = IGNORE_INDEX

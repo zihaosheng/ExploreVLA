@@ -19,7 +19,7 @@ def build_json_fast(scene_loader, nuplan_img_logs_root, split="train", output_di
     result = {}
     output_json = f"navsim_2hz_{split}.json"
 
-    # 取 scene
+    # get the scenes
     scene_tokens = set([t.split('.')[0] for t in os.listdir(os.path.join(nuplan_img_logs_root, split))])
 
     for scene_token in tqdm(scene_tokens, desc="Processing scenes"):
@@ -57,7 +57,6 @@ if __name__ == "__main__":
             logs_data = os.path.join(args.navsim_root, 'navsim_logs', log_name)
             scene_filter = instantiate(OmegaConf.load(os.path.join(args.filter_root, f'{filter_name}.yaml')))
             metric_cache_loader = MetricCacheLoader(Path(args.cache_path))
-            # scene_filter.tokens = metric_cache_loader.tokens
             scene_loader = SceneLoader(
                 sensor_blobs_path=Path(args.navsim_root, 'sensor_blobs', log_name),
                 data_path=Path(logs_data),

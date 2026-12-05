@@ -46,13 +46,13 @@ def build_json_fast(nusc, split="train", output_dir=SCRIPT_DIR):
     scene_splits = create_splits_scenes()[split]
     output_json = f"nusc_2hz_{split}_v2.json"
 
-    # 取 scene
+    # get the scenes
     scenes = [s for s in nusc.scene if s["name"] in scene_splits]
 
     for scene in tqdm(scenes, desc="Processing scenes"):
         frames = collect_cam_front_frames(nusc, scene)
 
-        # 为每一帧生成 prev, next
+        # generate prev, next for each frame
         # for i, (tok, fname) in enumerate(frames):
         for i in range(1, len(frames) - 1):
             tok, fname = frames[i]

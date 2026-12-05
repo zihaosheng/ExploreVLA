@@ -97,9 +97,7 @@ def PDSM_eval(config, samples_eval, logger):
     assert (simulator.proposal_sampling == scorer.proposal_sampling), "Simulator and scorer proposal sampling has to be identical"
     cache_name = config.dataset.scene_filter.train_cache if split == 'train' else config.dataset.scene_filter.test_cache
     cache_path = os.path.join(config.experiment.base_root, 'dataset/navsim/cache', cache_name)
-    # self.scoring_params = OmegaConf.load(config.dataset.scoring_path)
     metric_cache_loader = MetricCacheLoader(Path(cache_path))
-    # build_logger(config)
     worker = build_worker(config)
     logger.info(f"batch number of samples : {len(samples_eval)}")
 
